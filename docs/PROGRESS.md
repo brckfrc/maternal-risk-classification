@@ -207,20 +207,20 @@
 
 ## Phase 8: Repository Finalization
 
-- [ ] Polish `README.md`:
-  - [ ] Project title and description
-  - [ ] Dataset source and citation
-  - [ ] How to run (setup + execution instructions)
-  - [ ] Results summary (table or screenshot)
-  - [ ] License
-- [ ] Update `.gitignore` (Python caches, virtual env, IDE files)
-- [ ] Final commit with clean history
-- [ ] Verify all outputs are generated and saved
-- [ ] Push to GitHub
+- [x] Polish `README.md`:
+  - [x] Project title and description
+  - [x] Dataset source and citation
+  - [x] How to run (setup + execution instructions)
+  - [x] Results summary (table or screenshot)
+  - [x] License
+- [x] Update `.gitignore` (Python caches, virtual env, IDE files)
+- [x] Verify all outputs are generated and saved
+- [x] Final commit with clean history
+- [x] Push to GitHub
 
 ---
 
-## Phase 9: Optional Enhancements (Bonus)
+## Phase 9: Future Works
 
 - [ ] Feature importance analysis (Random Forest / Decision Tree)
 - [ ] SHAP values for model explainability
