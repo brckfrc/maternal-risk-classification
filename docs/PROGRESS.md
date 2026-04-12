@@ -136,37 +136,77 @@
 
 ---
 
-## Phase 5: Analysis & Interpretation
+## Phase 5: Optimization & Comparison (`src/optimize.py`)
+
+### 5.1 — Cross-Validation (Baseline)
+
+- [x] Run 5-fold stratified cross-validation on all 5 default models
+- [x] Compute mean ± std of Macro F1:
+  - RF: 0.8287 ± 0.0130 | DT: 0.8015 ± 0.0254 | KNN: 0.6850 ± 0.0408 | SVM: 0.6830 ± 0.0330 | LR: 0.6068 ± 0.0162
+- [x] CV results consistent with single-split results — RF and DT dominate
+- [x] Save cross-validation scores to `outputs/cv_results.csv`
+
+### 5.2 — Hyperparameter Tuning (GridSearchCV)
+
+- [x] Define parameter grids:
+  - [x] Logistic Regression: `C` → best: 0.01
+  - [x] KNN: `n_neighbors`, `weights` → best: n=11, distance-weighted
+  - [x] SVM: `C`, `kernel` → best: C=10, rbf
+  - [x] Decision Tree: `max_depth`, `min_samples_split` → best: depth=15, split=2
+  - [x] Random Forest: `n_estimators`, `max_depth` → best: n=100, depth=None (default)
+- [x] Run `GridSearchCV` (5-fold, scoring=f1_macro) for each model
+- [x] Print best parameters for each model
+- [x] Evaluate tuned models on the test set
+
+### 5.3 — Before vs After Comparison
+
+- [x] Build comparison DataFrame: Default F1 vs Tuned F1 vs Δ Improvement
+- [x] Save to `outputs/model_comparison.csv`
+- [x] Generate before/after bar chart → `outputs/model_comparison.png`
+- [x] Key finding: **KNN improved dramatically (+16%)**, others stayed similar
+- [x] RF and DT defaults were already near-optimal
+
+### 5.4 — Update main.py
+
+- [x] Add Step 4 to `main.py`: optimization (calls `optimize.py`)
+- [x] Full pipeline runs cleanly: EDA → Preprocessing → Training → Optimization
+- [x] Suppressed RuntimeWarning from LogisticRegression matmul
+
+---
+
+## Phase 6: Analysis & Interpretation
 
 - [ ] Write interpretation of results:
   - [ ] Which model performed best and why (1-2 sentences)
   - [ ] Which model performed worst and why
   - [ ] Tree-based vs. linear/distance-based comparison
   - [ ] Class-level performance observations (e.g., mid-risk confusion)
+  - [ ] Impact of hyperparameter tuning — did it help?
 - [ ] Document limitations:
   - [ ] Small dataset (~1K samples)
   - [ ] Only classical ML (no deep learning)
-  - [ ] No hyperparameter tuning (default params)
+  - [ ] 562 duplicate rows may inflate performance
   - [ ] Limited generalizability
 
 ---
 
-## Phase 6: Report Writing
+## Phase 7: Report Writing
 
-- [ ] Draft report in `report/21290270.md`
+- [ ] Draft report in `report/vize_raporu.md`
   - [ ] Title: "Maternal Health Risk Classification Using Five Machine Learning Algorithms"
   - [ ] Section 1: Objective
   - [ ] Section 2: Dataset description
   - [ ] Section 3: Methodology (algorithms, preprocessing, pipeline)
   - [ ] Section 4: Evaluation metrics
-  - [ ] Section 5: Results (table + confusion matrix + interpretation)
-  - [ ] Section 6: Conclusion & Limitations
-- [ ] Embed output images (confusion matrix, class distribution)
+  - [ ] Section 5: Results — Default (table + confusion matrix)
+  - [ ] Section 6: Hyperparameter Optimization — Before/After comparison
+  - [ ] Section 7: Conclusion & Limitations
+- [ ] Embed output images (confusion matrix, class distribution, comparison chart)
 - [ ] Proofread and finalize
 
 ---
 
-## Phase 7: Repository Finalization
+## Phase 8: Repository Finalization
 
 - [ ] Polish `README.md`:
   - [ ] Project title and description
@@ -181,13 +221,11 @@
 
 ---
 
-## Phase 8: Optional Enhancements (Bonus)
+## Phase 9: Optional Enhancements (Bonus)
 
-- [ ] Hyperparameter tuning with `GridSearchCV` or `RandomizedSearchCV`
 - [ ] Feature importance analysis (Random Forest / Decision Tree)
 - [ ] SHAP values for model explainability
 - [ ] ROC curves (one-vs-rest for multi-class)
-- [ ] Cross-validation scores (`cross_val_score`)
 - [ ] Learning curves to detect overfitting
 - [ ] Advanced feature engineering
 
@@ -201,12 +239,16 @@
 | `src/config.py` | Central configuration (paths, seeds, constants) |
 | `src/eda.py` | Exploratory data analysis and visualization |
 | `src/preprocessing.py` | Data preparation, encoding, splitting, pipelines |
-| `src/train.py` | Model training, evaluation, comparison |
-| `outputs/model_results.csv` | Final metrics table |
+| `src/train.py` | Model training, evaluation, comparison (default params) |
+| `src/optimize.py` | Cross-validation + GridSearchCV + before/after comparison |
+| `outputs/model_results.csv` | Default metrics table |
+| `outputs/cv_results.csv` | Cross-validation scores |
+| `outputs/model_comparison.csv` | Default vs Tuned comparison |
+| `outputs/model_comparison.png` | Before/After bar chart |
 | `outputs/confusion_matrix.png` | Best model confusion matrix |
 | `outputs/class_distribution.png` | Target class distribution chart |
 | `outputs/correlation_matrix.png` | Feature correlation heatmap |
-| `report/21290270.md` | Final report document |
+| `report/vize_raporu.md` | Final report document |
 
 ---
 

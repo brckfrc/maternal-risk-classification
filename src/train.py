@@ -6,6 +6,7 @@ and generates comparison results and confusion matrices.
 """
 
 from typing import Dict
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -51,9 +52,12 @@ def train_and_evaluate(
     """
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    results = _train_all_models(X_train, X_test, y_train, y_test, pipelines)
-    _save_results_table(results)
-    _plot_best_confusion_matrix(results, X_test, y_test, pipelines)
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=RuntimeWarning)
+
+        results = _train_all_models(X_train, X_test, y_train, y_test, pipelines)
+        _save_results_table(results)
+        _plot_best_confusion_matrix(results, X_test, y_test, pipelines)
 
 
 # ── Internal functions ────────────────────────────────────────

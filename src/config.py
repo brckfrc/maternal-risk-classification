@@ -21,6 +21,9 @@ CONFUSION_MATRIX_PNG = OUTPUT_DIR / "confusion_matrix.png"
 CLASS_DISTRIBUTION_PNG = OUTPUT_DIR / "class_distribution.png"
 CORRELATION_MATRIX_PNG = OUTPUT_DIR / "correlation_matrix.png"
 FEATURE_DISTRIBUTIONS_PNG = OUTPUT_DIR / "feature_distributions.png"
+CV_RESULTS_CSV = OUTPUT_DIR / "cv_results.csv"
+MODEL_COMPARISON_CSV = OUTPUT_DIR / "model_comparison.csv"
+MODEL_COMPARISON_PNG = OUTPUT_DIR / "model_comparison.png"
 
 # ── Dataset schema ────────────────────────────────────────────
 TARGET_COLUMN = "RiskLevel"
