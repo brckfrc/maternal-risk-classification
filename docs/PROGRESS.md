@@ -192,17 +192,16 @@
 
 ## Phase 7: Report Writing
 
-- [ ] Draft report in `report/vize_raporu.md`
-  - [ ] Title: "Maternal Health Risk Classification Using Five Machine Learning Algorithms"
-  - [ ] Section 1: Objective
-  - [ ] Section 2: Dataset description
-  - [ ] Section 3: Methodology (algorithms, preprocessing, pipeline)
-  - [ ] Section 4: Evaluation metrics
-  - [ ] Section 5: Results — Default (table + confusion matrix)
-  - [ ] Section 6: Hyperparameter Optimization — Before/After comparison
-  - [ ] Section 7: Conclusion & Limitations
-- [ ] Embed output images (confusion matrix, class distribution, comparison chart)
-- [ ] Proofread and finalize
+- [x] Draft report in `report/final_report.md`
+  - [x] Title: "Maternal Health Risk Classification Using Five Machine Learning Algorithms"
+  - [x] Section 1: Objective
+  - [x] Section 2: Dataset description
+  - [x] Section 3: Methodology (algorithms, preprocessing, pipeline)
+  - [x] Section 4: Evaluation metrics
+  - [x] Section 5: Results and Discussion (with detailed clinical interpretations)
+  - [x] Conclusions & Limitations (with the robustness check)
+- [x] Embed output images (confusion matrix, class distribution, comparison chart)
+- [x] Proofread and finalize
 
 ---
 
@@ -248,7 +247,7 @@
 | `outputs/confusion_matrix.png` | Best model confusion matrix |
 | `outputs/class_distribution.png` | Target class distribution chart |
 | `outputs/correlation_matrix.png` | Feature correlation heatmap |
-| `report/vize_raporu.md` | Final report document |
+| `report/final_report.md` | Final report document |
 
 ---
 
