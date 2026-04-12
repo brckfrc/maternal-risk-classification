@@ -103,36 +103,36 @@
 
 ### 4.1 — Training Loop
 
-- [ ] Iterate over all 5 pipelines
-- [ ] For each model:
-  - [ ] `pipeline.fit(X_train, y_train)`
-  - [ ] `y_pred = pipeline.predict(X_test)`
-  - [ ] Compute metrics:
-    - [ ] Accuracy
-    - [ ] Precision (macro)
-    - [ ] Recall (macro)
-    - [ ] F1-score (macro)
-    - [ ] F1-score (weighted)
-  - [ ] Print `classification_report`
+- [x] Iterate over all 5 pipelines
+- [x] For each model:
+  - [x] `pipeline.fit(X_train, y_train)`
+  - [x] `y_pred = pipeline.predict(X_test)`
+  - [x] Compute metrics:
+    - [x] Accuracy
+    - [x] Precision (macro)
+    - [x] Recall (macro)
+    - [x] F1-score (macro)
+    - [x] F1-score (weighted)
+  - [x] Print `classification_report`
 
 ### 4.2 — Results Table
 
-- [ ] Collect all metrics into a pandas DataFrame
-- [ ] Sort by Macro F1-score (descending)
-- [ ] Print formatted table to console
-- [ ] Save to `outputs/model_results.csv`
+- [x] Collect all metrics into a pandas DataFrame
+- [x] Sort by Macro F1-score (descending)
+- [x] Print formatted table to console
+- [x] Save to `outputs/model_results.csv`
+- [x] Results: RF (0.87) > DT (0.85) > SVM (0.72) > KNN (0.68) > LR (0.61)
 
 ### 4.3 — Confusion Matrix
 
-- [ ] Identify best-performing model (by Macro F1)
-- [ ] Generate confusion matrix for best model
-- [ ] Plot using `ConfusionMatrixDisplay` or `seaborn.heatmap`
-- [ ] Save to `outputs/confusion_matrix.png`
-- [ ] Add annotation: which classes are most confused
+- [x] Best model: Random Forest (Macro F1: 0.8698)
+- [x] Generated confusion matrix using `seaborn.heatmap`
+- [x] Saved to `outputs/confusion_matrix.png`
+- [x] Key observation: low risk ↔ mid risk most confused (16 low→mid, 7 mid→low)
 
 ### 4.4 — Optional: Confusion matrices for all models
 
-- [ ] Generate comparison grid of all 5 confusion matrices (optional enhancement)
+- [ ] Generate comparison grid of all 5 confusion matrices (deferred)
 
 ---
 
@@ -153,7 +153,7 @@
 
 ## Phase 6: Report Writing
 
-- [ ] Draft report in `report/vize_raporu.md`
+- [ ] Draft report in `report/21290270.md`
   - [ ] Title: "Maternal Health Risk Classification Using Five Machine Learning Algorithms"
   - [ ] Section 1: Objective
   - [ ] Section 2: Dataset description
