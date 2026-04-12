@@ -80,6 +80,20 @@ Random Forest demonstrated superior capability in interpreting the non-linear th
   <img src="outputs/model_comparison.png" alt="Model Comparison" width="600px"/>
 </div>
 
+### Feature Importance & Model Interpretability
+For our best performing model (Random Forest), **Blood Sugar (BS)** was identified as the most critical determinant of maternal health risk, followed by Systolic Blood Pressure and Age. This confirms the critical role of diabetic indicators in pregnancy risk profiling.
+
+<div align="center">
+  <img src="outputs/feature_importance.png" alt="Feature Importance" width="600px"/>
+</div>
+
+### Confusion Matrix
+The confusion matrix below illustrates the Random Forest's actual vs. predicted classifications. It distinctly isolates high-risk cases with high accuracy, while occasionally confusing boundary cases between low and mid-risk profiles.
+
+<div align="center">
+  <img src="outputs/confusion_matrix.png" alt="Confusion Matrix" width="400px"/>
+</div>
+
 ---
 
 ## Project Structure
