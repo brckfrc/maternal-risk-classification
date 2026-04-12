@@ -176,17 +176,17 @@
 
 ## Phase 6: Analysis & Interpretation
 
-- [ ] Write interpretation of results:
-  - [ ] Which model performed best and why (1-2 sentences)
-  - [ ] Which model performed worst and why
-  - [ ] Tree-based vs. linear/distance-based comparison
-  - [ ] Class-level performance observations (e.g., mid-risk confusion)
-  - [ ] Impact of hyperparameter tuning — did it help?
-- [ ] Document limitations:
-  - [ ] Small dataset (~1K samples)
-  - [ ] Only classical ML (no deep learning)
-  - [ ] 562 duplicate rows may inflate performance
-  - [ ] Limited generalizability
+- [x] Write interpretation of results:
+  - [x] Which model performed best and why: Random Forest (0.87) due to its ensemble nature handling non-linear combinations of features well.
+  - [x] Which model performed worst and why: Logistic Regression (0.61) due to the non-linear relationship between features and risk levels.
+  - [x] Tree-based vs. linear/distance-based comparison: Trees (RF, DT) significantly outperformed distance/linear (SVM, KNN, LR).
+  - [x] Class-level performance observations: Mid-risk and low-risk classes are the most confused.
+  - [x] Impact of hyperparameter tuning: Huge impact on KNN (+16%), marginal/none on trees.
+- [x] Document limitations:
+  - [x] Small dataset (~1K samples)
+  - [x] Only classical ML (no deep learning)
+  - [x] Robustness check: 562 duplicate rows likely inflate performance metrics (tested removal, performance drops to ~0.55).
+  - [x] Limited real-world generalizability without deduplication.
 
 ---
 
