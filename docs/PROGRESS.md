@@ -77,25 +77,25 @@
 
 ### 3.1 — Feature / Target Separation
 
-- [ ] Separate features `X` and target `y`
-- [ ] Encode target variable if string (LabelEncoder or manual mapping)
-- [ ] Confirm feature matrix shape and target class count
+- [x] Separate features `X` (6 columns) and target `y` (`RiskLevel`)
+- [x] Encode target variable with LabelEncoder: high risk → 0, low risk → 1, mid risk → 2
+- [x] Feature matrix shape: (1014, 6)
 
 ### 3.2 — Train-Test Split
 
-- [ ] Apply `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)`
-- [ ] Confirm stratification preserved class proportions
-- [ ] Print train/test sizes
+- [x] Apply `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)`
+- [x] Stratification confirmed — class proportions preserved within ±0.3%
+- [x] Train set: 811 samples | Test set: 203 samples
 
 ### 3.3 — Pipeline Construction
 
-- [ ] Build 5 pipelines:
-  - [ ] Pipeline 1: `StandardScaler` → `LogisticRegression`
-  - [ ] Pipeline 2: `StandardScaler` → `KNeighborsClassifier`
-  - [ ] Pipeline 3: `StandardScaler` → `SVC`
-  - [ ] Pipeline 4: `DecisionTreeClassifier` (no scaler)
-  - [ ] Pipeline 5: `RandomForestClassifier` (no scaler)
-- [ ] Store pipelines in a dictionary: `{name: pipeline}`
+- [x] Build 5 pipelines:
+  - [x] Pipeline 1: `StandardScaler` → `LogisticRegression` (max_iter=1000)
+  - [x] Pipeline 2: `StandardScaler` → `KNeighborsClassifier`
+  - [x] Pipeline 3: `StandardScaler` → `SVC`
+  - [x] Pipeline 4: `DecisionTreeClassifier` (no scaler)
+  - [x] Pipeline 5: `RandomForestClassifier` (no scaler)
+- [x] Stored in dict: `{name: Pipeline}` — returned by `build_pipelines()`
 
 ---
 

@@ -5,7 +5,10 @@ Trains 5 classical ML models, evaluates them on the test set,
 and generates comparison results and confusion matrices.
 """
 
+from typing import Dict
+
 import numpy as np
+from sklearn.pipeline import Pipeline
 
 
 def train_and_evaluate(
@@ -13,6 +16,7 @@ def train_and_evaluate(
     X_test: np.ndarray,
     y_train: np.ndarray,
     y_test: np.ndarray,
+    pipelines: Dict[str, Pipeline],
 ) -> None:
     """Train all models, evaluate, and save results.
 
@@ -21,6 +25,7 @@ def train_and_evaluate(
         X_test: Test feature matrix.
         y_train: Training target vector.
         y_test: Test target vector.
+        pipelines: Dictionary mapping model name to sklearn Pipeline.
     """
     # TODO: Implement in Phase 4
-    print("[Training] Module loaded — not yet implemented.")
+    print(f"[Training] Module loaded — {len(pipelines)} pipelines received, not yet implemented.")

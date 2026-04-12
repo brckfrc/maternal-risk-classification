@@ -14,7 +14,7 @@ Pipeline steps:
 """
 
 from src.eda import run_eda
-from src.preprocessing import load_and_prepare_data
+from src.preprocessing import build_pipelines, load_and_prepare_data
 from src.train import train_and_evaluate
 
 
@@ -31,10 +31,11 @@ def main() -> None:
     # Step 2: Data Preprocessing
     print("\n[Step 2/3] Preprocessing data...")
     X_train, X_test, y_train, y_test = load_and_prepare_data()
+    pipelines = build_pipelines()
 
     # Step 3: Model Training & Evaluation
     print("\n[Step 3/3] Training and evaluating models...")
-    train_and_evaluate(X_train, X_test, y_train, y_test)
+    train_and_evaluate(X_train, X_test, y_train, y_test, pipelines)
 
     print("\n" + "=" * 60)
     print("Pipeline complete.")
