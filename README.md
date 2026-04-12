@@ -94,6 +94,9 @@ The confusion matrix below illustrates the Random Forest's actual vs. predicted 
   <img src="outputs/confusion_matrix.png" alt="Confusion Matrix" width="400px"/>
 </div>
 
+### Robustness Check (Data Duplication)
+An independent experiment (`src/experiment_duplicates.py`) was conducted to evaluate model resilience against identical data points. Removing exact duplicate records resulted in a substantial performance drop (dropping back to ~0.55 F1), indicating that repeated observations lead to overly optimistic estimations under randomized splits. This adds a critical layer of real-world generalization awareness to the project.
+
 ---
 
 ## Project Structure
@@ -105,11 +108,12 @@ maternal-risk-classification/
 ├── outputs/               # Auto-generated CSVs and PNG matrices
 ├── report/                # Final academic discussion report
 ├── src/
-│   ├── config.py          # Centralized variables & seeds
-│   ├── eda.py             # Plotting & descriptive stats
-│   ├── preprocessing.py   # Sklearn Pipeline builds
-│   ├── train.py           # Default training & eval loop
-│   └── optimize.py        # GridSearchCV & CV checks
+│   ├── config.py                 # Centralized variables & seeds
+│   ├── eda.py                    # Plotting & descriptive stats
+│   ├── preprocessing.py          # Sklearn Pipeline builds
+│   ├── train.py                  # Default training & eval loop
+│   ├── optimize.py               # GridSearchCV & CV checks
+│   └── experiment_duplicates.py  # Robustness analysis dropping duplicates
 │
 ├── main.py                # Pipeline orchestrator
 └── requirements.txt       # Project dependencies
