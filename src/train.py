@@ -26,6 +26,8 @@ from src.config import (
     CONFUSION_MATRIX_PNG,
     OUTPUT_DIR,
     RESULTS_CSV,
+    FEATURE_COLUMNS,
+    FEATURE_IMPORTANCE_PNG,
 )
 
 # ── Visual settings ──────────────────────────────────────────
@@ -58,6 +60,7 @@ def train_and_evaluate(
         results = _train_all_models(X_train, X_test, y_train, y_test, pipelines)
         _save_results_table(results)
         _plot_best_confusion_matrix(results, X_test, y_test, pipelines)
+        _plot_feature_importance(results, pipelines)
 
 
 # ── Internal functions ────────────────────────────────────────
@@ -180,3 +183,55 @@ def _plot_best_confusion_matrix(
 
     print(f"[Training] Best model: {best_name} (Macro F1: {best_f1:.4f})")
     print(f"[Training] Confusion matrix saved: {CONFUSION_MATRIX_PNG.name}")
+
+
+def _plot_feature_importance(
+    results: pd.DataFrame,
+    pipelines: Dict[str, Pipeline],
+) -> None:
+    """Plot feature importances for the best model if it's tree-based."""
+    best_name = results.iloc[0]["Model"]
+    best_pipeline = pipelines[best_name]
+
+    # Try to extract the classifier and its feature importances
+    try:
+        clf = best_pipeline.named_steps["clf"]
+        importances = clf.feature_importances_
+    except (KeyError, AttributeError):
+        print(f"  [Training] Feature importance not supported by {best_name}")
+        return
+
+    # Sort importances
+    indices = np.argsort(importances)[::-1]
+    sorted_features = [FEATURE_COLUMNS[i] for i in indices]
+    sorted_importances = importances[indices]
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    bars = ax.barh(
+        range(len(indices)),
+        sorted_importances[::-1],
+        align="center",
+        color="#3498db"
+    )
+    
+    ax.set_yticks(range(len(indices)))
+    ax.set_yticklabels(sorted_features[::-1], fontsize=11)
+    ax.set_xlabel("Relative Importance", fontsize=12)
+    ax.set_title(f"Feature Importances ({best_name})", fontsize=14, fontweight="bold")
+    
+    # Add value labels
+    for bar in bars:
+        width = bar.get_width()
+        ax.text(
+            width + 0.01,
+            bar.get_y() + bar.get_height() / 2,
+            f"{width:.3f}",
+            ha="left",
+            va="center",
+            fontsize=10
+        )
+
+    plt.tight_layout()
+    fig.savefig(FEATURE_IMPORTANCE_PNG, dpi=FIGURE_DPI, bbox_inches="tight")
+    plt.close(fig)
+    print(f"  [Training] Feature importance saved: {FEATURE_IMPORTANCE_PNG.name}")

@@ -10,7 +10,7 @@ This repository contains the complete workflow from raw dataset acquisition and 
 
 ---
 
-## 📊 Project Overview
+## Project Overview
 
 - **Objective:** Classify maternal health risks using clinical vitals (Age, Systolic/Diastolic BP, Blood Sugar, Body Temperature, Heart Rate).
 - **Dataset:** [Maternal Health Risk Dataset](https://archive.ics.uci.edu/dataset/863/maternal+health+risk) from the UCI Machine Learning Repository (1,014 instances, 6 features).
@@ -22,11 +22,11 @@ This repository contains the complete workflow from raw dataset acquisition and 
   - Detailed duplicate record robustness check.
 
 > **Note:** For a deep dive into the clinical interpretation of the models, feature correlations, and advanced discussion on duplicate robustness checks, please read the full academic report:
-> 👉 [**Final Project Report (report/final_report.md)**](report/final_report.md)
+> [**Final Project Report (report/final_report.md)**](report/final_report.md)
 
 ---
 
-## 🚀 How to Run
+## How to Run
 
 ### 1. Prerequisites
 Ensure you have `python3` (ideally 3.9+) installed on your machine.
@@ -64,7 +64,7 @@ All tabular results (CSVs) and charts (PNGs) will be automatically generated ins
 
 ---
 
-## 📈 Key Results
+## Key Results
 
 | Rank | Model | Accuracy | F1 (Macro) |
 |---|---|---|---|
@@ -82,14 +82,14 @@ Random Forest demonstrated superior capability in interpreting the non-linear th
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 maternal-risk-classification/
 ├── data/                  # Downloaded raw dataset
 ├── docs/                  # Project tracking & roadmap
 ├── outputs/               # Auto-generated CSVs and PNG matrices
-├── report/                # 📝 Final academic discussion report
+├── report/                # Final academic discussion report
 ├── src/
 │   ├── config.py          # Centralized variables & seeds
 │   ├── eda.py             # Plotting & descriptive stats
@@ -103,6 +103,6 @@ maternal-risk-classification/
 
 ---
 
-## 📜 License
+## License
 The code in this repository is licensed under the **MIT License**.
 The Maternal Health Risk dataset is sourced from the UCI Machine Learning Repository and is licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.

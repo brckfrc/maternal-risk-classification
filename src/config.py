@@ -24,6 +24,7 @@ FEATURE_DISTRIBUTIONS_PNG = OUTPUT_DIR / "feature_distributions.png"
 CV_RESULTS_CSV = OUTPUT_DIR / "cv_results.csv"
 MODEL_COMPARISON_CSV = OUTPUT_DIR / "model_comparison.csv"
 MODEL_COMPARISON_PNG = OUTPUT_DIR / "model_comparison.png"
+FEATURE_IMPORTANCE_PNG = OUTPUT_DIR / "feature_importance.png"
 
 # ── Dataset schema ────────────────────────────────────────────
 TARGET_COLUMN = "RiskLevel"

@@ -222,7 +222,7 @@
 
 ## Phase 9: Future Works
 
-- [ ] Feature importance analysis (Random Forest / Decision Tree)
+- [x] Feature importance analysis (Random Forest / Decision Tree)
 - [ ] SHAP values for model explainability
 - [ ] ROC curves (one-vs-rest for multi-class)
 - [ ] Learning curves to detect overfitting
