@@ -1,0 +1,208 @@
+# Maternal Health Risk Classification — Progress Tracker
+
+> **Project:** Comparing 5 classical ML algorithms on the UCI Maternal Health Risk dataset  
+> **Goal:** Multi-class classification of maternal health risk levels (low / mid / high)  
+> **Stack:** Python 3.x · pandas · numpy · scikit-learn · matplotlib · seaborn  
+> **Environment:** VS Code · GitHub  
+> **Started:** 2026-04-04
+
+---
+
+## Phase 0: Project Setup
+
+- [ ] Initialize project directory structure
+  - [ ] Create `data/` directory
+  - [ ] Create `src/` directory
+  - [ ] Create `outputs/` directory
+  - [ ] Create `report/` directory
+- [ ] Create `requirements.txt` with dependencies (pandas, numpy, scikit-learn, matplotlib, seaborn)
+- [ ] Install dependencies via `pip install -r requirements.txt`
+- [ ] Create `README.md` with project description (English)
+- [ ] Verify Python environment is working (`python --version`, import checks)
+
+---
+
+## Phase 1: Data Acquisition
+
+- [ ] Download UCI Maternal Health Risk dataset
+  - Source: https://archive.ics.uci.edu/dataset/863/maternal+health+risk
+- [ ] Save raw data to `data/maternal_health_risk.csv`
+- [ ] Verify file integrity (row count, column count, encoding)
+
+---
+
+## Phase 2: Exploratory Data Analysis (EDA)
+
+### 2.1 — Initial Inspection (`src/01_eda.py`)
+
+- [ ] Load dataset with pandas
+- [ ] Print basic info:
+  - [ ] `df.shape` — row and column count
+  - [ ] `df.columns` — feature names
+  - [ ] `df.dtypes` — data types
+  - [ ] `df.head(10)` — first rows
+  - [ ] `df.describe()` — statistical summary
+- [ ] Check for missing values: `df.isnull().sum()`
+- [ ] Check for duplicate rows: `df.duplicated().sum()`
+- [ ] Inspect target variable (`RiskLevel`) distribution: `df['RiskLevel'].value_counts()`
+
+### 2.2 — Visualizations
+
+- [ ] Class distribution bar chart → `outputs/class_distribution.png`
+- [ ] Feature distributions (histograms or boxplots) → `outputs/feature_distributions.png`
+- [ ] Correlation heatmap → `outputs/correlation_matrix.png`
+- [ ] Pairwise relationships with target (optional boxplots by risk level)
+
+### 2.3 — EDA Summary Notes
+
+- [ ] Document key findings in script comments or console output:
+  - Dataset size and suitability for classical ML
+  - Class balance / imbalance observations
+  - Most discriminative features (visual inspection)
+  - Any data quality issues
+
+---
+
+## Phase 3: Preprocessing (`src/02_preprocessing.py`)
+
+### 3.1 — Feature / Target Separation
+
+- [ ] Separate features `X` and target `y`
+- [ ] Encode target variable if string (LabelEncoder or manual mapping)
+- [ ] Confirm feature matrix shape and target class count
+
+### 3.2 — Train-Test Split
+
+- [ ] Apply `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)`
+- [ ] Confirm stratification preserved class proportions
+- [ ] Print train/test sizes
+
+### 3.3 — Pipeline Construction
+
+- [ ] Build 5 pipelines:
+  - [ ] Pipeline 1: `StandardScaler` → `LogisticRegression`
+  - [ ] Pipeline 2: `StandardScaler` → `KNeighborsClassifier`
+  - [ ] Pipeline 3: `StandardScaler` → `SVC`
+  - [ ] Pipeline 4: `DecisionTreeClassifier` (no scaler)
+  - [ ] Pipeline 5: `RandomForestClassifier` (no scaler)
+- [ ] Store pipelines in a dictionary: `{name: pipeline}`
+
+---
+
+## Phase 4: Model Training & Evaluation (`src/03_train_models.py`)
+
+### 4.1 — Training Loop
+
+- [ ] Iterate over all 5 pipelines
+- [ ] For each model:
+  - [ ] `pipeline.fit(X_train, y_train)`
+  - [ ] `y_pred = pipeline.predict(X_test)`
+  - [ ] Compute metrics:
+    - [ ] Accuracy
+    - [ ] Precision (macro)
+    - [ ] Recall (macro)
+    - [ ] F1-score (macro)
+    - [ ] F1-score (weighted)
+  - [ ] Print `classification_report`
+
+### 4.2 — Results Table
+
+- [ ] Collect all metrics into a pandas DataFrame
+- [ ] Sort by Macro F1-score (descending)
+- [ ] Print formatted table to console
+- [ ] Save to `outputs/model_results.csv`
+
+### 4.3 — Confusion Matrix
+
+- [ ] Identify best-performing model (by Macro F1)
+- [ ] Generate confusion matrix for best model
+- [ ] Plot using `ConfusionMatrixDisplay` or `seaborn.heatmap`
+- [ ] Save to `outputs/confusion_matrix.png`
+- [ ] Add annotation: which classes are most confused
+
+### 4.4 — Optional: Confusion matrices for all models
+
+- [ ] Generate comparison grid of all 5 confusion matrices (optional enhancement)
+
+---
+
+## Phase 5: Analysis & Interpretation
+
+- [ ] Write interpretation of results:
+  - [ ] Which model performed best and why (1-2 sentences)
+  - [ ] Which model performed worst and why
+  - [ ] Tree-based vs. linear/distance-based comparison
+  - [ ] Class-level performance observations (e.g., mid-risk confusion)
+- [ ] Document limitations:
+  - [ ] Small dataset (~1K samples)
+  - [ ] Only classical ML (no deep learning)
+  - [ ] No hyperparameter tuning (default params)
+  - [ ] Limited generalizability
+
+---
+
+## Phase 6: Report Writing
+
+- [ ] Draft report in `report/vize_raporu.md`
+  - [ ] Title: "Maternal Health Risk Classification Using Five Machine Learning Algorithms"
+  - [ ] Section 1: Objective
+  - [ ] Section 2: Dataset description
+  - [ ] Section 3: Methodology (algorithms, preprocessing, pipeline)
+  - [ ] Section 4: Evaluation metrics
+  - [ ] Section 5: Results (table + confusion matrix + interpretation)
+  - [ ] Section 6: Conclusion & Limitations
+- [ ] Embed output images (confusion matrix, class distribution)
+- [ ] Proofread and finalize
+
+---
+
+## Phase 7: Repository Finalization
+
+- [ ] Polish `README.md`:
+  - [ ] Project title and description
+  - [ ] Dataset source and citation
+  - [ ] How to run (setup + execution instructions)
+  - [ ] Results summary (table or screenshot)
+  - [ ] License
+- [ ] Update `.gitignore` (Python caches, virtual env, IDE files)
+- [ ] Final commit with clean history
+- [ ] Verify all outputs are generated and saved
+- [ ] Push to GitHub
+
+---
+
+## Phase 8: Optional Enhancements (Bonus)
+
+- [ ] Hyperparameter tuning with `GridSearchCV` or `RandomizedSearchCV`
+- [ ] Feature importance analysis (Random Forest / Decision Tree)
+- [ ] SHAP values for model explainability
+- [ ] ROC curves (one-vs-rest for multi-class)
+- [ ] Cross-validation scores (`cross_val_score`)
+- [ ] Learning curves to detect overfitting
+- [ ] Advanced feature engineering
+
+---
+
+## Quick Reference
+
+| File | Purpose |
+|------|---------|
+| `src/01_eda.py` | Exploratory data analysis and visualization |
+| `src/02_preprocessing.py` | Data preparation, encoding, splitting, pipelines |
+| `src/03_train_models.py` | Model training, evaluation, comparison |
+| `src/utils.py` | Shared helper functions |
+| `outputs/model_results.csv` | Final metrics table |
+| `outputs/confusion_matrix.png` | Best model confusion matrix |
+| `outputs/class_distribution.png` | Target class distribution chart |
+| `outputs/correlation_matrix.png` | Feature correlation heatmap |
+| `report/vize_raporu.md` | Final report document |
+
+---
+
+## Status Legend
+
+| Symbol | Meaning |
+|--------|---------|
+| `[ ]` | Not started |
+| `[/]` | In progress |
+| `[x]` | Completed |
