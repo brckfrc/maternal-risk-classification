@@ -43,31 +43,33 @@
 
 ### 2.1 — Initial Inspection (`src/eda.py`)
 
-- [ ] Load dataset with pandas
-- [ ] Print basic info:
-  - [ ] `df.shape` — row and column count
-  - [ ] `df.columns` — feature names
-  - [ ] `df.dtypes` — data types
-  - [ ] `df.head(10)` — first rows
-  - [ ] `df.describe()` — statistical summary
-- [ ] Check for missing values: `df.isnull().sum()`
-- [ ] Check for duplicate rows: `df.duplicated().sum()`
-- [ ] Inspect target variable (`RiskLevel`) distribution: `df['RiskLevel'].value_counts()`
+- [x] Load dataset with pandas
+- [x] Print basic info:
+  - [x] `df.shape` — 1014 rows × 7 columns
+  - [x] `df.columns` — Age, SystolicBP, DiastolicBP, BS, BodyTemp, HeartRate, RiskLevel
+  - [x] `df.dtypes` — 4 int64, 2 float64, 1 object
+  - [x] `df.head(10)` — first rows
+  - [x] `df.describe()` — statistical summary
+- [x] Check for missing values: 0 missing
+- [x] Check for duplicate rows: 562 duplicates found (kept as-is — likely repeated measurements)
+- [x] Inspect target variable distribution: low risk 406 (40%), mid risk 336 (33.1%), high risk 272 (26.8%)
 
 ### 2.2 — Visualizations
 
-- [ ] Class distribution bar chart → `outputs/class_distribution.png`
-- [ ] Feature distributions (histograms or boxplots) → `outputs/feature_distributions.png`
-- [ ] Correlation heatmap → `outputs/correlation_matrix.png`
-- [ ] Pairwise relationships with target (optional boxplots by risk level)
+- [x] Class distribution bar chart → `outputs/class_distribution.png`
+- [x] Feature distributions (boxplots by risk level) → `outputs/feature_distributions.png`
+- [x] Correlation heatmap → `outputs/correlation_matrix.png`
+- [x] Boxplots grouped by risk level show clear discrimination for BS, SystolicBP, DiastolicBP
 
 ### 2.3 — EDA Summary Notes
 
-- [ ] Document key findings in script comments or console output:
-  - Dataset size and suitability for classical ML
-  - Class balance / imbalance observations
-  - Most discriminative features (visual inspection)
-  - Any data quality issues
+- [x] Document key findings:
+  - Dataset is small-to-medium (1014 samples), well-suited for classical ML
+  - Moderate class imbalance: low risk dominant (40%), high risk smallest (26.8%)
+  - Most discriminative features: BS (blood sugar), SystolicBP, DiastolicBP — clear separation by risk level
+  - SystolicBP and DiastolicBP are highly correlated (0.79) — expected for blood pressure
+  - BodyTemp and HeartRate show weaker discrimination
+  - 562 duplicate rows — common in clinical data with repeated measurements
 
 ---
 
@@ -204,7 +206,7 @@
 | `outputs/confusion_matrix.png` | Best model confusion matrix |
 | `outputs/class_distribution.png` | Target class distribution chart |
 | `outputs/correlation_matrix.png` | Feature correlation heatmap |
-| `report/vize_raporu.md` | Final report document |
+| `report/21290270.md` | Final report document |
 
 ---
 
