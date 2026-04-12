@@ -10,30 +10,38 @@
 
 ## Phase 0: Project Setup
 
-- [ ] Initialize project directory structure
-  - [ ] Create `data/` directory
-  - [ ] Create `src/` directory
-  - [ ] Create `outputs/` directory
-  - [ ] Create `report/` directory
-- [ ] Create `requirements.txt` with dependencies (pandas, numpy, scikit-learn, matplotlib, seaborn)
-- [ ] Install dependencies via `pip install -r requirements.txt`
-- [ ] Create `README.md` with project description (English)
-- [ ] Verify Python environment is working (`python --version`, import checks)
+- [x] Initialize project directory structure
+  - [x] Create `data/` directory
+  - [x] Create `src/` directory
+  - [x] Create `outputs/` directory
+  - [x] Create `report/` directory
+- [x] Create `requirements.txt` with dependencies (pandas, numpy, scikit-learn, matplotlib, seaborn, ucimlrepo)
+- [x] Create and activate virtual environment (`.venv`)
+- [x] Install dependencies via `pip install -r requirements.txt`
+- [x] Create `AGENTS.md` with coding agent constraints (English-only, licensing, conventions)
+- [x] Create `README.md` with project description, dataset citation, dual license notice (English)
+- [x] Create `main.py` entry point with modular pipeline architecture
+- [x] Create `src/config.py` with centralized constants and paths
+- [x] Create stub modules (`src/eda.py`, `src/preprocessing.py`, `src/train.py`)
+- [x] Update `.gitignore` (Python caches, venv, IDE, OS files)
+- [x] Verify Python environment is working (Python 3.9.6, all imports OK)
 
 ---
 
 ## Phase 1: Data Acquisition
 
-- [ ] Download UCI Maternal Health Risk dataset
+- [x] Download UCI Maternal Health Risk dataset
   - Source: https://archive.ics.uci.edu/dataset/863/maternal+health+risk
-- [ ] Save raw data to `data/maternal_health_risk.csv`
-- [ ] Verify file integrity (row count, column count, encoding)
+  - Downloaded via `kagglehub` (UCI site was down; same dataset, CC BY 4.0)
+- [x] Save raw data to `data/maternal_health_risk.csv`
+- [x] Verify file integrity: 1014 rows × 7 columns, no missing values, UTF-8 encoding
+  - Target distribution: low risk (406), mid risk (336), high risk (272)
 
 ---
 
 ## Phase 2: Exploratory Data Analysis (EDA)
 
-### 2.1 — Initial Inspection (`src/01_eda.py`)
+### 2.1 — Initial Inspection (`src/eda.py`)
 
 - [ ] Load dataset with pandas
 - [ ] Print basic info:
@@ -63,7 +71,7 @@
 
 ---
 
-## Phase 3: Preprocessing (`src/02_preprocessing.py`)
+## Phase 3: Preprocessing (`src/preprocessing.py`)
 
 ### 3.1 — Feature / Target Separation
 
@@ -89,7 +97,7 @@
 
 ---
 
-## Phase 4: Model Training & Evaluation (`src/03_train_models.py`)
+## Phase 4: Model Training & Evaluation (`src/train.py`)
 
 ### 4.1 — Training Loop
 
@@ -187,10 +195,11 @@
 
 | File | Purpose |
 |------|---------|
-| `src/01_eda.py` | Exploratory data analysis and visualization |
-| `src/02_preprocessing.py` | Data preparation, encoding, splitting, pipelines |
-| `src/03_train_models.py` | Model training, evaluation, comparison |
-| `src/utils.py` | Shared helper functions |
+| `main.py` | Entry point — runs full pipeline |
+| `src/config.py` | Central configuration (paths, seeds, constants) |
+| `src/eda.py` | Exploratory data analysis and visualization |
+| `src/preprocessing.py` | Data preparation, encoding, splitting, pipelines |
+| `src/train.py` | Model training, evaluation, comparison |
 | `outputs/model_results.csv` | Final metrics table |
 | `outputs/confusion_matrix.png` | Best model confusion matrix |
 | `outputs/class_distribution.png` | Target class distribution chart |
